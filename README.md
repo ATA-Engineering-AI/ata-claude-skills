@@ -6,11 +6,11 @@ The skills are grouped by department. Each department is its own plugin, so each
 
 | Plugin | Department | Skills |
 |---|---|---|
-| `ata-general` | Everyone | `ata-reports` (branded reports + PDF), `ata-slides` (animated decks) |
-| `ata-str` | Structural | coming soon |
-| `ata-arch` | Architecture | coming soon |
-| `ata-bim` | BIM Unit | coming soon |
-| `ata-rd` | R&D and AI | coming soon |
+| `ata-str` | 01 Structural | coming soon |
+| `ata-arch` | 02 Architecture | coming soon |
+| `ata-bim` | 03 BIM Unit | coming soon |
+| `ata-rd` | 04 R&D and AI | coming soon |
+| `ata-general` | 05 General (everyone) | `ata-reports` (branded reports + PDF), `ata-slides` (animated decks) |
 
 ---
 
@@ -35,7 +35,7 @@ Type `/` in a chat to see them, or just ask for "an ATA report" or "an ATA deck"
 You need a free GitHub account that the repo owner has added as a collaborator.
 
 1. Open this repo on github.com.
-2. Go to `plugins/ata-<department>/skills/<skill-name>/SKILL.md` (or a file inside its `references/` folder).
+2. Go to `skills/<NN-department>/skills/<skill-name>/SKILL.md` (for example `skills/05-general/skills/ata-reports/SKILL.md`) (or a file inside its `references/` folder).
 3. Click the **pencil icon (Edit)**.
 4. Make your change.
 5. Click **Commit changes** and write a short note on what you changed, for example "ata-reports: new cover layout".
@@ -59,7 +59,7 @@ GitHub then checks the skill automatically. A **green tick** next to your commit
 
 ## 3. Add a new skill
 
-1. Go to your department's folder, for example `plugins/ata-str/skills/`, and click **Add file > Create new file**.
+1. Go to your department's folder, for example `skills/01-str/skills/`, and click **Add file > Create new file**.
 2. Name it `my-new-skill/SKILL.md`. Typing the `/` creates the folder.
 3. Start the file with the header:
    ```
@@ -79,16 +79,17 @@ GitHub then checks the skill automatically. A **green tick** next to your commit
 
 ```
 ata-claude-skills/
-├── .claude-plugin/marketplace.json     ← list of plugins (Claude reads this)
-├── plugins/
-│   ├── ata-general/                    ← company-wide
-│   │   ├── .claude-plugin/plugin.json
-│   │   └── skills/ata-reports/, ata-slides/
-│   ├── ata-str/                        ← Structural
-│   ├── ata-arch/                       ← Architecture
-│   ├── ata-bim/                        ← BIM Unit
-│   └── ata-rd/                         ← R&D and AI
-│       (each: .claude-plugin/plugin.json + skills/<skill-name>/SKILL.md)
+├── .claude-plugin/marketplace.json     ← list of departments (Claude reads this)
+├── skills/
+│   ├── 01-str/                         ← Structural
+│   ├── 02-arch/                        ← Architecture
+│   ├── 03-bim/                         ← BIM Unit
+│   ├── 04-rd/                          ← R&D and AI
+│   └── 05-general/                     ← company-wide
+│       ├── .claude-plugin/plugin.json
+│       └── skills/
+│           ├── ata-reports/            ← SKILL.md + references/ scripts/ assets/
+│           └── ata-slides/
 ├── scripts/check_skills.py             ← automatic check for broken edits
 └── .github/workflows/check-skills.yml  ← runs the check on every change
 ```
@@ -96,3 +97,6 @@ ata-claude-skills/
 There's no `version` in the `plugin.json` files on purpose. Every commit counts as a new update, so editors never need to bump a number.
 
 Maintained by the Digital Transformation Department, ATA Engineering.
+
+### Why each department folder has its own `skills/` folder inside
+Claude reads each department as one installable package. The package's skills must sit in a folder named `skills/`. The other files in the department folder (`.claude-plugin/`) describe the package. To add a new department, copy an existing numbered folder, give it the next number (06-...), and add it to `.claude-plugin/marketplace.json`.

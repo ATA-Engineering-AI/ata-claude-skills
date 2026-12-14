@@ -9,27 +9,27 @@
   "plugins": [
     {
       "name": "ata-str",
-      "source": "./plugins/ata-str",
+      "source": "./skills/01-str",
       "description": "ATA Structural Department skills"
     },
     {
       "name": "ata-arch",
-      "source": "./plugins/ata-arch",
+      "source": "./skills/02-arch",
       "description": "ATA Architecture Department skills"
     },
     {
       "name": "ata-bim",
-      "source": "./plugins/ata-bim",
+      "source": "./skills/03-bim",
       "description": "ATA BIM Unit skills"
     },
     {
       "name": "ata-rd",
-      "source": "./plugins/ata-rd",
+      "source": "./skills/04-rd",
       "description": "ATA R&D and AI Unit skills"
     },
     {
       "name": "ata-general",
-      "source": "./plugins/ata-general",
+      "source": "./skills/05-general",
       "description": "ATA Company-wide skills for every department (ata-reports, ata-slides)"
     }
   ]
