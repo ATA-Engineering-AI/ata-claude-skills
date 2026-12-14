@@ -1,0 +1,8 @@
+# Who reviews changes to each department's skills.
+# GitHub automatically asks these teams to review a change to their folder.
+*                    @KhaledMAlaa
+/skills/01-str/      @ATA-Engineering-AI/str
+/skills/02-arch/     @ATA-Engineering-AI/arch
+/skills/03-bim/      @ATA-Engineering-AI/bim
+/skills/04-rd/       @ATA-Engineering-AI/rd
+/skills/05-general/  @KhaledMAlaa
