@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[Report name]</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="kit/ata-report.css">
+<style>
+/* this report's page footer in the PDF (the kit sets size, margins and the page number) */
+@page{@bottom-left{content:"ATA Engineering · [Report name] · Confidential"}}
+</style>
+<script src="kit/ata-report.js"></script>
+
+<div class="sheet">
+
+<!-- ================= COVER + MASTHEAD ================= -->
+<header class="cover">
+<img class="bg" src="assets/brand/bg_dark.jpg" alt="">
+<div class="cover-top">
+<img src="assets/brand/ATA_logo_white.png" alt="ATA Engineering">
+<span class="bar"></span>
+<span class="kicker">[Report type · e.g. BIM Unit status report]</span>
+<span class="chip">Edition [v1]</span>
+</div>
+<div class="cover-title">
+<h1><b>[Bold words]</b> [light words]</h1>
+<p class="promise">[One-line promise: what the reader will know after reading.]</p>
+<p class="when">[Month YYYY] · Confidential · ATA internal</p>
+</div>
+<figure class="anim cover-fig" data-anim="cover" aria-hidden="true">
+<svg viewBox="0 0 792 720">
+<g data-n="grid" stroke="#3E4B57" stroke-width="1" opacity="0"></g>
+<g transform="translate(396 380) rotate(-25)">
+<polygon data-n="fill" points="-330,-160 300,-160 330,120 120,170 -300,170" fill="#F3D3AB" opacity="0"/>
+<polygon data-n="outline" points="-330,-160 300,-160 330,120 120,170 -300,170" fill="none" stroke="#F3D3AB" stroke-width="3" stroke-linejoin="round"/>
+<path data-n="zones" d="M -40 -160 L -20 170 M 140 -160 L 160 160 M -40 10 Q -170 40 -315 2" fill="none" stroke="#C5CFD6" stroke-width="2"/>
+<polygon data-n="street" points="-300,195 120,195 330,145 340,175 125,222 -295,222" fill="none" stroke="#C5CFD6" stroke-width="2" stroke-linejoin="round"/>
+<g data-n="pbp" opacity="0"><circle data-n="pulse" cx="-300" cy="170" r="16" fill="none" stroke="#A87754" stroke-width="2"/><circle cx="-300" cy="170" r="16" fill="#273745" stroke="#A87754" stroke-width="4"/><path d="M-310,160 L-290,180 M-290,160 L-310,180" stroke="#A87754" stroke-width="4"/></g>
+</g>
+<g data-n="north" opacity="0"><path d="M712,48 L728,102 L712,92 L696,102 Z" fill="#F3D3AB"/><text x="712" y="136" font-size="28" font-weight="600" fill="#F3D3AB" text-anchor="middle">N</text></g>
+</svg>
+</figure>
+<script>
+(function(){var k=ATA.k,A=ATA.A,L;
+ATA.anim('cover',{loop:16,hold:8,
+setup:function(q){ATA.grid(q('grid'),792,720,48,0);L=[q('outline'),q('zones'),q('street')].map(ATA.dash)},
+draw:function(t,q){var f=1-k(t,14.6,15.6);
+A(q('grid'),{opacity:.7});A(q('north'),{opacity:k(t,1,1.8)*f});
+A(q('outline'),{'stroke-dashoffset':L[0]*(1-k(t,.6,3.6)),opacity:f});
+A(q('zones'),{'stroke-dashoffset':L[1]*(1-k(t,3.2,5)),opacity:f});
+A(q('street'),{'stroke-dashoffset':L[2]*(1-k(t,3.6,5.2)),opacity:f});
+A(q('fill'),{opacity:.1*k(t,4.6,5.6)*f});A(q('pbp'),{opacity:k(t,5.4,5.9)*f});
+var ph=t>6?((t-6)%2)/2:0;A(q('pulse'),{r:16+28*ph,opacity:t>6?(1-ph)*f:0})}})})();
+</script>
+<dl class="meta">
+<div><dt>Edition</dt><dd>[v1 · DD/MM/YYYY]</dd></div>
+<div><dt>For</dt><dd>[Engineering Director, project leads]</dd></div>
+<div><dt>Project</dt><dd>[Number · name]</dd></div>
+<div><dt>Client</dt><dd>[Client]</dd></div>
+<div><dt>Stage</dt><dd>[Design stage]</dd></div>
+<div><dt>Scope</dt><dd>[What this report covers]</dd></div>
+<div><dt>Sources</dt><dd>[Registers, emails, models]</dd></div>
+<div><dt>Classification</dt><dd>Confidential · ATA internal</dd></div>
+</dl>
+</header>
+
+<div class="dateline">
+<span class="place">[Riyadh · Cairo]</span>
+<div class="ticker" aria-label="Headlines"><div class="track">
+<span class="r">[Red headline: what is late or blocked]</span>
+<span class="a">[Amber headline: what needs a decision]</span>
+<span class="g">[Green headline: what moved]</span>
+</div></div>
+<span class="pill">[DD/MM/YYYY]</span>
+</div>
+<div class="asof">
+<span><span class="k">Data as of</span>[DD/MM/YYYY HH:MM]</span>
+<span><span class="k">Sources</span>[document numbers]</span>
+<span><span class="k">Limits</span>[what this report does not cover]</span>
+</div>
+
+<nav class="toc" aria-label="Contents">
+<a href="#front"><b>1</b>Front page</a>
+<a href="#workflow"><b>2</b>Workflow</a>
+<a href="#status"><b>3</b>Status</a>
+<a href="#actions"><b>4</b>Actions</a>
+<a href="#open"><b>5</b>Open points</a>
+<a href="#record"><b>6</b>Record</a>
+<span class="prog"></span>
+</nav>
+<div class="print-toc"><p class="label">Contents</p><ol>
+<li>Front page</li><li>Workflow</li><li>Status</li><li>Actions</li><li>Open points</li><li>Record annex</li>
+</ol></div>
+
+<main>
+
+<!-- ================= 1 · FRONT PAGE ================= -->
+<section class="chapter" id="front">
+<div class="divider"><span class="no">01</span><span class="sep"></span><h2><b>Front page</b> · [the period in four numbers]</h2><span class="src">[Source refs]</span></div>
+<div class="read rv"><p class="label">30-second read</p><p>[Three sentences: what changed, what is at risk, what is needed from the reader.]</p></div>
+<div class="kpis stagger rv">
+<div class="kpi"><span class="k">[Metric]</span><span class="v"><span class="count" data-to="12">12</span></span><span class="d"><span class="trend up">▲ 3</span> [vs last edition]</span></div>
+<div class="kpi a"><span class="k">[Metric]</span><span class="v"><span class="count" data-to="4">4</span></span><span class="d"><span class="trend flat">● 0</span> [vs last edition]</span></div>
+<div class="kpi r"><span class="k">[Metric]</span><span class="v"><span class="count" data-to="2">2</span></span><span class="d"><span class="trend down">▼ 1</span> [vs last edition]</span></div>
+<div class="kpi g"><span class="k">[Metric]</span><span class="v"><span class="count" data-to="86">86</span><small>%</small></span><span class="d">[target 90%]</span></div>
+</div>
+</section>
+
+<!-- ================= 2 · WORKFLOW (step blocks) ================= -->
+<section class="chapter" id="workflow">
+<div class="divider"><span class="no">02</span><span class="sep"></span><h2><b>Workflow</b> · [how the addin works]</h2></div>
+<h3 class="t rv"><b>Step 3</b> · Measure the site rotation</h3>
+<div class="issue rv"><svg class="ic"><use href="#i-warning"/></svg><p><b class="l">Issue:</b> [one short sentence about the real-project problem this step solves.]</p></div>
+<div class="step rv">
+<div class="cards">
+<div class="card"><p class="label">Input</p><p>[One sentence.]</p></div>
+<div class="card"><p class="label">What the addin does</p><p>[One sentence that matches the animation phases.]</p></div>
+<div class="card"><p class="label">Output</p><p>[One sentence.]</p></div>
+</div>
+<figure class="anim" data-anim="rotate">
+<svg viewBox="0 0 1080 662" role="img" aria-label="The Arch CAD moves by its PBP onto the WCS PBP, then the WCS rotates about the PBP to match">
+<defs><marker id="rotate-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#A87754"/></marker></defs>
+<rect width="1080" height="662" rx="16" fill="#273745"/>
+<g data-n="grid" stroke="#3E4B57"></g>
+<text data-n="ph" x="24" y="48" font-size="26" fill="#C5CFD6" opacity="0"></text>
+<text data-n="al" x="86" y="186" font-size="28" font-weight="600" fill="#C5CFD6" opacity="0">Arch CAD</text>
+<text data-n="wl" x="580" y="300" font-size="28" font-weight="600" fill="#F3D3AB" text-anchor="end" opacity="0">WCS CAD</text>
+<circle data-n="ts" cx="110" cy="400" r="7" fill="none" stroke="#A87754" stroke-width="2" opacity="0"/>
+<line data-n="tr" x1="110" y1="400" x2="110" y2="400" stroke="#A87754" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#rotate-ah)" opacity="0"/>
+<g data-n="ag" transform="translate(110 400)" opacity="0">
+<polygon points="-24,-196 300,-196 322,-8 200,18 -12,18" fill="#C5CFD6" fill-opacity=".1" stroke="#C5CFD6" stroke-opacity=".75" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140,-196 L148,18 M148,-80 L314,-80" stroke="#C5CFD6" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+<circle data-n="ar1" r="12" fill="none" stroke="#F3D3AB" stroke-width="3" opacity="0"/>
+<circle data-n="ar2" cx="300" cy="-196" r="7" fill="none" stroke="#F3D3AB" stroke-width="3" opacity="0"/>
+<circle r="12" fill="#273745" stroke="#A87754" stroke-width="4"/><path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke="#A87754" stroke-width="3"/>
+<circle data-n="ac" cx="300" cy="-196" r="7" fill="#C5CFD6" opacity="0"/>
+</g>
+<g data-n="wg" transform="translate(700 470) rotate(-25)" opacity="0">
+<polygon points="-24,-196 300,-196 322,-8 200,18 -12,18" fill="#F3D3AB" fill-opacity=".08" stroke="#F3D3AB" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M140,-196 L148,18 M148,-80 L314,-80" stroke="#F3D3AB" stroke-width="1.5" stroke-dasharray="8 6" fill="none"/>
+<line data-n="cr" x1="0" y1="0" x2="250" y2="0" stroke="#F3D3AB" stroke-width="2" opacity="0"/>
+<circle data-n="wr1" r="12" fill="none" stroke="#F3D3AB" stroke-width="3" opacity="0"/>
+<circle data-n="wr2" cx="300" cy="-196" r="7" fill="none" stroke="#F3D3AB" stroke-width="3" opacity="0"/>
+<circle r="12" fill="#273745" stroke="#A87754" stroke-width="4"/><path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke="#A87754" stroke-width="3"/>
+<circle data-n="wc" cx="300" cy="-196" r="7" fill="#F3D3AB" opacity="0"/>
+</g>
+<circle data-n="lr" cx="700" cy="470" r="12" fill="none" stroke="#A87754" stroke-width="3" opacity="0"/>
+<line data-n="gr" x1="700" y1="470" x2="926.6" y2="364.3" stroke="#F3D3AB" stroke-width="2" stroke-dasharray="6 6" opacity="0"/>
+<path data-n="arc" d="M817.8,415.1 A130,130 0 0 1 830,470" fill="none" stroke="#F3D3AB" stroke-width="3"/>
+<g data-n="an" opacity="0"><rect x="864" y="414" width="124" height="44" rx="8" fill="#273745" fill-opacity=".85"/><text data-n="av" x="876" y="446" font-size="30" font-weight="600" fill="#F3D3AB">0.00°</text></g>
+<text data-n="ml" x="676" y="252" font-size="26" font-weight="600" opacity="0"><tspan fill="#C5CFD6">Arch CAD</tspan><tspan fill="#EEF2F4"> + </tspan><tspan fill="#F3D3AB">WCS CAD</tspan></text>
+<g data-n="ok" opacity="0"><rect x="676" y="558" width="270" height="56" rx="28" fill="#26704A"/><path d="M698,586 L708,596 L726,576" stroke="#EEF2F4" stroke-width="4" fill="none"/><text x="740" y="596" font-size="26" font-weight="600" fill="#EEF2F4">Layouts match</text></g>
+<g data-n="ob" opacity="0"><rect x="24" y="540" width="360" height="98" rx="12" fill="#EEF2F4"/><text x="44" y="578" font-size="26" fill="#3E4B57">Output · rotation angle</text><text x="44" y="618" font-size="30" font-weight="600" fill="#273745">25.00° (example)</text></g>
+</svg>
+<figcaption>[Caption: what the animation shows; numbers are examples.]</figcaption>
+</figure>
+<script>
+(function(){var k=ATA.k,A=ATA.A,c=ATA.c,ring=ATA.ring,AL;
+var PH=[[1.4,'1 · Find the PBP and a corner in both files'],[3.4,'2 · Move the Arch CAD by its PBP onto the WCS PBP'],[5.6,'3 · Rotate the WCS about the PBP to match']];
+ATA.anim('rotate',{loop:15,hold:10.5,
+setup:function(q){ATA.grid(q('grid'),1080,662,40);AL=ATA.dash(q('arc'))},
+draw:function(t,q){var f=1-k(t,13.6,14.4),p=k(t,3.4,5.2),m=k(t,6,8.2),d=k(t,2.6,2.9),h=k(t,5.6,6),i=t<3.4?0:t<5.6?1:2,s=PH[i][0],ph=q('ph');
+ph.textContent=PH[i][1];A(ph,{opacity:k(t,s,s+.4)*f});
+A(q('ag'),{opacity:k(t,.2,.8)*f,transform:'translate('+(110+590*p)+' '+(400+70*p)+')'});
+A(q('wg'),{opacity:k(t,.6,1.2)*f,transform:'translate(700 470) rotate('+(25*m-25)+')'});
+A(q('al'),{opacity:k(t,.2,.8)*(1-k(t,3.4,3.8))*f});A(q('wl'),{opacity:k(t,.6,1.2)*(1-k(t,3.4,3.8))*f});
+ring(q('ar1'),t,1.6,12,40);ring(q('wr1'),t,1.6,12,40);ring(q('ar2'),t,2.6,7,30);ring(q('wr2'),t,2.6,7,30);
+A(q('ac'),{opacity:d});A(q('wc'),{opacity:d});
+A(q('ts'),{opacity:k(t,3.4,3.7)*f});A(q('tr'),{x2:110+572.1*p,y2:400+67.9*p,opacity:(p>0?1:0)*f});
+ring(q('lr'),t,5.2,12,44);
+A(q('gr'),{opacity:.8*h*f});A(q('cr'),{opacity:h});A(q('an'),{opacity:h*f});
+A(q('arc'),{'stroke-dashoffset':AL*(1-m),opacity:f});q('av').textContent=(25*m).toFixed(2)+'°';
+var e=k(t,8.4,8.9);A(q('ml'),{opacity:e*f});A(q('ok'),{opacity:e*f});A(q('ob'),{opacity:k(t,8.8,9.3)*f})}})})();
+</script>
+</div>
+</section>
+
+<!-- ================= 3 · STATUS (story cards, bars) ================= -->
+<section class="chapter newpage" id="status">
+<div class="divider"><span class="no">03</span><span class="sep"></span><h2><b>Status</b> · [project by project]</h2><span class="src">[Source refs]</span></div>
+<article class="story rv">
+<div class="story-h"><span class="n">[2514]</span><h3>[Project name]</h3><span class="cli">[Client · stage]</span></div>
+<div class="story-b">
+<div><h5>Where it stands</h5><p>[Two sentences.]</p></div>
+<div><h5>Exposure</h5><div class="exposure">
+<span>Programme <i class="rag r">Red</i></span><span>Design <i class="rag a">Amber</i></span><span>Commercial <i class="rag g">Green</i></span><span>Quality <i class="rag n">No data</i></span></div></div>
+<div><h5>Next move</h5><p><b>[Owner]</b> [does what] by <b>[date]</b>.</p></div>
+</div>
+</article>
+<div class="bars rv">
+<p class="label">[Chart title · unit]</p>
+<div class="row g"><span>[Item]</span><span class="track"><i style="--v:92%"></i></span><span class="val">92%</span></div>
+<div class="row a"><span>[Item]</span><span class="track"><i style="--v:64%"></i></span><span class="val">64%</span></div>
+<div class="row r"><span>[Item]</span><span class="track"><i style="--v:31%"></i></span><span class="val">31%</span></div>
+</div>
+</section>
+
+<!-- ================= 4 · ACTIONS (table) ================= -->
+<section class="chapter" id="actions">
+<div class="divider"><span class="no">04</span><span class="sep"></span><h2><b>Actions</b> · [who does what, by when]</h2></div>
+<div class="tbl rv"><table>
+<thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="crit"><td class="id">A-01</td><td>[Action]</td><td>[Owner]</td><td class="date">[DD/MM]</td><td><span class="badge late">Late</span></td></tr>
+<tr><td class="id">A-02</td><td>[Action]</td><td>[Owner]</td><td class="date">[DD/MM]</td><td><span class="badge due">Due this week</span></td></tr>
+<tr><td class="id">A-03</td><td>[Action]</td><td>[Owner]</td><td class="date">[DD/MM]</td><td><span class="badge done">Done</span></td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= 5 · OPEN POINTS (numbered rows) ================= -->
+<section class="chapter" id="open">
+<div class="divider"><span class="no">05</span><span class="sep"></span><h2><b>Open points</b> · [decisions still needed]</h2></div>
+<div class="rows stagger rv">
+<div class="nrow"><span class="no">01</span><span class="sep"></span><div class="tx"><p class="label">[Topic]</p><p>[The decision needed and from whom.]</p></div></div>
+<div class="nrow"><span class="no">02</span><span class="sep"></span><div class="tx"><p class="label">[Topic]</p><p>[The decision needed and from whom.]</p></div></div>
+</div>
+</section>
+
+<!-- ================= 6 · RECORD ANNEX ================= -->
+<section class="chapter annex" id="record">
+<div class="divider"><span class="no">06</span><span class="sep"></span><h2><b>Record annex</b> · sources behind every line</h2></div>
+<details><summary>[Group of sources · count]</summary><ol>
+<li>[What it says] <span class="src">[document number · date]</span></li>
+</ol></details>
+</section>
+
+</main>
+
+<footer class="foot">
+<img src="assets/brand/ATA_logo_white.png" alt="ATA Engineering">
+<p><b>ATA Engineering</b> · [Report name] · [Edition] · [DD/MM/YYYY]<br>Confidential · ATA internal · [Prepared by the BIM Unit]</p>
+</footer>
+</div>

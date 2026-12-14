@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report title</title>
+<meta name="claude:search" content="One sentence saying what this report is and for whom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="kit/ata-pages.css">
+<script defer src="kit/vendor/jspdf.umd.min.js"></script>
+<script defer src="kit/vendor/modern-screenshot.js"></script>
+<script defer src="kit/export-pdf.js"></script>
+</head>
+<!-- data-pdf-name: file name of the downloaded PDF. data-logo-*: optional second logo (remove the three attributes if there is none). -->
+<body data-pdf-name="ATA-ENGINEERING REPORT TITLE">
+<div id="doc">
+
+<!-- 01 cover: dark ground, title left, one image right -->
+<div class="pw"><section class="page cover">
+<img class="pbg" src="assets/brand/bg_dark.jpg" alt="">
+<div class="ctop"><img class="lg" src="assets/brand/ATA_logo_white.png" alt="ATA Engineering"><span class="vr"></span><span class="kick">Project number · project name</span></div>
+<div class="cbody">
+  <div class="ctitle"><h1><b>Report subject</b><br>what it covers</h1></div>
+  <div class="cfig"><img src="assets/img/cover.jpg" alt="What the cover image shows"></div>
+</div>
+</section></div>
+
+<!-- 02 summary: headline numbers on navy cards, then one table -->
+<div class="pw"><section class="page">
+<img class="pbg" src="assets/brand/bg_white.jpg" alt="">
+<div class="phead"><img class="lg" src="assets/brand/ATA_logo_dark.png" alt="ATA Engineering"><span class="vr"></span><span class="no">01</span><h2><b>Summary</b> · the one message of this page</h2><span class="src">Source label</span></div>
+<div class="totrow">
+  <div class="bigstat"><div><span class="v">000,000</span><span class="u">SAR</span></div><div class="sub">Option A</div></div>
+  <div class="bigstat"><div><span class="v">000,000</span><span class="u">SAR</span></div><div class="sub">Option B</div></div>
+  <div class="bigstat"><div><span class="v">000,000</span><span class="u">SAR</span></div><div class="sub">Option C</div></div>
+</div>
+<div class="tbl wide"><table>
+  <thead><tr><th>Option</th><th class="num">Quantity (m²)</th><th class="num">Total (SAR)</th></tr></thead>
+  <tbody><tr><td><b>A</b></td><td class="num">000</td><td class="num"><b>000,000</b></td></tr>
+  <tr><td><b>B</b></td><td class="num">000</td><td class="num"><b>000,000</b></td></tr></tbody>
+</table></div>
+<div class="pfoot"><span>A T A &nbsp;-&nbsp; E N G I N E E R I N G</span><span>R E P O R T &nbsp;T I T L E</span><span></span></div>
+</section></div>
+
+<!-- 03 option page: one image left; total, three figures and the cost table right. One page per option. -->
+<div class="pw"><section class="page">
+<img class="pbg" src="assets/brand/bg_white.jpg" alt="">
+<div class="phead"><img class="lg" src="assets/brand/ATA_logo_dark.png" alt="ATA Engineering"><span class="vr"></span><span class="no">02</span><h2><b>Option A</b> · short description</h2><span class="src">Quantity × rate</span></div>
+<div class="opt">
+  <figure><div class="phbox"><img class="render" src="assets/img/option-a.jpg" alt="Render of option A"></div></figure>
+  <div class="optside">
+    <div class="bigstat"><div><span class="v">000,000</span><span class="u">SAR</span></div><div class="sub">Grand total for option A</div></div>
+    <div class="minis">
+      <div class="mini"><span class="k">Item one</span><span class="v">000 <small>m²</small></span></div>
+      <div class="mini"><span class="k">Item two</span><span class="v">000 <small>m²</small></span></div>
+      <div class="mini"><span class="k">Item three</span><span class="v">00.0 <small>t</small></span></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Description</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (SAR)</th><th class="num">Total (SAR)</th></tr></thead>
+      <tbody><tr><td>Item one</td><td class="num">000</td><td>m²</td><td class="num">000</td><td class="num">000,000</td></tr>
+      <tr><td>Item two</td><td class="num">000</td><td>m²</td><td class="num">00</td><td class="num">00,000</td></tr>
+      <tr class="total"><td>Grand Total</td><td></td><td></td><td></td><td class="num">000,000</td></tr></tbody>
+    </table></div>
+  </div>
+</div>
+<div class="pfoot"><span>A T A &nbsp;-&nbsp; E N G I N E E R I N G</span><span>R E P O R T &nbsp;T I T L E</span><span></span></div>
+</section></div>
+
+<!-- 04 image page: one large render or drawing, shown whole -->
+<div class="pw"><section class="page rpage">
+<img class="pbg" src="assets/brand/bg_white.jpg" alt="">
+<div class="phead"><img class="lg" src="assets/brand/ATA_logo_dark.png" alt="ATA Engineering"><span class="vr"></span><span class="no">02</span><h2><b>Option A</b> · site view</h2><span class="src">Render</span></div>
+<figure class="rbig"><img src="assets/img/option-a-wide.jpg" alt="Site view of option A"></figure>
+<div class="pfoot"><span>A T A &nbsp;-&nbsp; E N G I N E E R I N G</span><span>R E P O R T &nbsp;T I T L E</span><span></span></div>
+</section></div>
+
+<!-- 05 assumptions: navy cards; figure pages use <figure class="big"><img ...><figcaption>...</figcaption></figure> in the same shell -->
+<div class="pw"><section class="page">
+<img class="pbg" src="assets/brand/bg_white.jpg" alt="">
+<div class="phead"><img class="lg" src="assets/brand/ATA_logo_dark.png" alt="ATA Engineering"><span class="vr"></span><span class="no">03</span><h2><b>Assumptions</b> · what the numbers rest on</h2></div>
+<div class="g3">
+  <div class="ncard"><div class="label">What is measured</div><ul><li>First point.</li><li>Second point.</li></ul></div>
+  <div class="ncard"><div class="label">What is left out</div><ul><li>First point.</li></ul></div>
+  <div class="ncard"><div class="label">Rates</div><ul><li>First point.</li></ul></div>
+</div>
+<div class="pfoot"><span>A T A &nbsp;-&nbsp; E N G I N E E R I N G</span><span>R E P O R T &nbsp;T I T L E</span><span></span></div>
+</section></div>
+
+</div>
+<script src="kit/ata-pages.js"></script>
+</body></html>

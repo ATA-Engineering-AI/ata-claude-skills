@@ -1,0 +1,16 @@
+{
+  "name": "ata-claude-skills",
+  "owner": {
+    "name": "ATA Engineering - Digital Transformation Department"
+  },
+  "metadata": {
+    "description": "Shared Claude skills for ATA Engineering: one place, edited by the team, updated for every account."
+  },
+  "plugins": [
+    {
+      "name": "ata-bim",
+      "source": "./plugins/ata-bim",
+      "description": "ATA Engineering skills: branded reports (ata-reports) and animated slide decks (ata-slides) for BIM, Revit and project work."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+# ATA Claude Skills
+
+One shared place for ATA Engineering's Claude skills. The team edits the skills here, and every Claude account that installs this marketplace gets the updates.
+
+| Skill | What it does |
+|---|---|
+| `ata-reports` | ATA-branded reports: scrolling HTML report + A4 PDF, or paged A4 landscape (cost reports, option studies) |
+| `ata-slides` | ATA-branded animated slide decks for BIM / Revit / addin workflows |
+
+---
+
+## 1. Install on a Claude account (one time, about 1 minute)
+
+You need a paid Claude plan (Pro, Max, Team or Enterprise). You don't need a GitHub account.
+
+1. Open Claude (web or desktop) and go to **Customize > Plugins**.
+2. Under **Personal plugins**, click **+** and choose **Add marketplace**.
+3. Paste this repo: `OWNER/ata-claude-skills` (replace OWNER with the GitHub username that holds this repo).
+4. Open the marketplace, find **ata-bim**, and click **Install**.
+
+That's it. The skills now work in chat, Cowork and Claude Code on that account.
+Type `/` in a chat to see them, or just ask for "an ATA report" or "an ATA deck".
+
+**Getting updates:** they sync automatically. If a change doesn't show up yet, open the plugin in Customize > Plugins and update it, or remove it and install it again.
+
+---
+
+## 2. Edit a skill (in the browser, no software needed)
+
+You need a free GitHub account that the repo owner has added as a collaborator.
+
+1. Open this repo on github.com.
+2. Go to `plugins/ata-bim/skills/<skill-name>/SKILL.md` (or a file inside its `references/` folder).
+3. Click the **pencil icon (Edit)**.
+4. Make your change.
+5. Click **Commit changes** and write a short note on what you changed, for example "ata-reports: new cover layout".
+
+GitHub then checks the skill automatically. A **green tick** next to your commit means it's fine. A **red cross** means something is broken: open it to see the error, then fix it.
+
+### Rules for editing
+- **Don't break the header.** Every `SKILL.md` starts with this block:
+  ```
+  ---
+  name: ata-reports
+  description: ...
+  ---
+  ```
+  `name` must stay the same as the folder name. `description` decides **when Claude uses the skill**, so be careful when you change it.
+- **To replace a logo or background**, upload the new file with the **same file name** into `assets/brand/` using **Add file > Upload files**.
+- **One change per commit**, with a clear message, so it's easy to undo.
+- **Something broke?** Open the file, click **History**, find the last good version, and restore it.
+
+---
+
+## 3. Add a new skill
+
+1. Go to `plugins/ata-bim/skills/` and click **Add file > Create new file**.
+2. Name it `my-new-skill/SKILL.md`. Typing the `/` creates the folder.
+3. Start the file with the header:
+   ```
+   ---
+   name: my-new-skill
+   description: What it does and when Claude should use it (one or two sentences).
+   ---
+
+   # My new skill
+   Instructions for Claude...
+   ```
+4. Commit. Everyone gets it on their next sync.
+
+---
+
+## 4. Repo layout
+
+```
+ata-claude-skills/
+├── .claude-plugin/marketplace.json     ← list of plugins (Claude reads this)
+├── plugins/
+│   └── ata-bim/
+│       ├── .claude-plugin/plugin.json  ← plugin name + description
+│       └── skills/
+│           ├── ata-reports/            ← SKILL.md + references/ scripts/ assets/
+│           └── ata-slides/
+├── scripts/check_skills.py             ← automatic check for broken edits
+└── .github/workflows/check-skills.yml  ← runs the check on every change
+```
+
+There's no `version` in `plugin.json` on purpose. Every commit counts as a new update, so editors never need to bump a number.
+
+Maintained by the Digital Transformation Department, ATA Engineering.
