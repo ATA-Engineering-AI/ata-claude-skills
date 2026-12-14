@@ -20,7 +20,7 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise). You don't need a Git
 
 1. Open Claude (web or desktop) and go to **Customize > Plugins**.
 2. Under **Personal plugins**, click **+** and choose **Add marketplace**.
-3. Paste this repo: `KhaledMAlaa/ata-claude-skills`.
+3. Paste this repo: `ATA-Engineering-DT/ata-claude-skills`.
 4. Open the marketplace and **Install** `ata-general` plus your department's plugin (`ata-str`, `ata-arch`, `ata-bim` or `ata-rd`).
 
 That's it. The skills now work in chat, Cowork and Claude Code on that account.
