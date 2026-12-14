@@ -8,9 +8,29 @@
   },
   "plugins": [
     {
+      "name": "ata-str",
+      "source": "./plugins/ata-str",
+      "description": "ATA Structural Department skills"
+    },
+    {
+      "name": "ata-arch",
+      "source": "./plugins/ata-arch",
+      "description": "ATA Architecture Department skills"
+    },
+    {
       "name": "ata-bim",
       "source": "./plugins/ata-bim",
-      "description": "ATA Engineering skills: branded reports (ata-reports) and animated slide decks (ata-slides) for BIM, Revit and project work."
+      "description": "ATA BIM Unit skills"
+    },
+    {
+      "name": "ata-rd",
+      "source": "./plugins/ata-rd",
+      "description": "ATA R&D and AI Unit skills"
+    },
+    {
+      "name": "ata-general",
+      "source": "./plugins/ata-general",
+      "description": "ATA Company-wide skills for every department (ata-reports, ata-slides)"
     }
   ]
 }

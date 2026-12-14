@@ -2,10 +2,15 @@
 
 One shared place for ATA Engineering's Claude skills. The team edits the skills here, and every Claude account that installs this marketplace gets the updates.
 
-| Skill | What it does |
-|---|---|
-| `ata-reports` | ATA-branded reports: scrolling HTML report + A4 PDF, or paged A4 landscape (cost reports, option studies) |
-| `ata-slides` | ATA-branded animated slide decks for BIM / Revit / addin workflows |
+The skills are grouped by department. Each department is its own plugin, so each person installs only the ones they need.
+
+| Plugin | Department | Skills |
+|---|---|---|
+| `ata-general` | Everyone | `ata-reports` (branded reports + PDF), `ata-slides` (animated decks) |
+| `ata-str` | Structural | coming soon |
+| `ata-arch` | Architecture | coming soon |
+| `ata-bim` | BIM Unit | coming soon |
+| `ata-rd` | R&D and AI | coming soon |
 
 ---
 
@@ -16,7 +21,7 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise). You don't need a Git
 1. Open Claude (web or desktop) and go to **Customize > Plugins**.
 2. Under **Personal plugins**, click **+** and choose **Add marketplace**.
 3. Paste this repo: `OWNER/ata-claude-skills` (replace OWNER with the GitHub username that holds this repo).
-4. Open the marketplace, find **ata-bim**, and click **Install**.
+4. Open the marketplace and **Install** `ata-general` plus your department's plugin (`ata-str`, `ata-arch`, `ata-bim` or `ata-rd`).
 
 That's it. The skills now work in chat, Cowork and Claude Code on that account.
 Type `/` in a chat to see them, or just ask for "an ATA report" or "an ATA deck".
@@ -30,7 +35,7 @@ Type `/` in a chat to see them, or just ask for "an ATA report" or "an ATA deck"
 You need a free GitHub account that the repo owner has added as a collaborator.
 
 1. Open this repo on github.com.
-2. Go to `plugins/ata-bim/skills/<skill-name>/SKILL.md` (or a file inside its `references/` folder).
+2. Go to `plugins/ata-<department>/skills/<skill-name>/SKILL.md` (or a file inside its `references/` folder).
 3. Click the **pencil icon (Edit)**.
 4. Make your change.
 5. Click **Commit changes** and write a short note on what you changed, for example "ata-reports: new cover layout".
@@ -54,7 +59,7 @@ GitHub then checks the skill automatically. A **green tick** next to your commit
 
 ## 3. Add a new skill
 
-1. Go to `plugins/ata-bim/skills/` and click **Add file > Create new file**.
+1. Go to your department's folder, for example `plugins/ata-str/skills/`, and click **Add file > Create new file**.
 2. Name it `my-new-skill/SKILL.md`. Typing the `/` creates the folder.
 3. Start the file with the header:
    ```
@@ -66,7 +71,7 @@ GitHub then checks the skill automatically. A **green tick** next to your commit
    # My new skill
    Instructions for Claude...
    ```
-4. Commit. Everyone gets it on their next sync.
+4. Commit. Everyone who installed that department's plugin gets it on their next sync.
 
 ---
 
@@ -76,15 +81,18 @@ GitHub then checks the skill automatically. A **green tick** next to your commit
 ata-claude-skills/
 ├── .claude-plugin/marketplace.json     ← list of plugins (Claude reads this)
 ├── plugins/
-│   └── ata-bim/
-│       ├── .claude-plugin/plugin.json  ← plugin name + description
-│       └── skills/
-│           ├── ata-reports/            ← SKILL.md + references/ scripts/ assets/
-│           └── ata-slides/
+│   ├── ata-general/                    ← company-wide
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/ata-reports/, ata-slides/
+│   ├── ata-str/                        ← Structural
+│   ├── ata-arch/                       ← Architecture
+│   ├── ata-bim/                        ← BIM Unit
+│   └── ata-rd/                         ← R&D and AI
+│       (each: .claude-plugin/plugin.json + skills/<skill-name>/SKILL.md)
 ├── scripts/check_skills.py             ← automatic check for broken edits
 └── .github/workflows/check-skills.yml  ← runs the check on every change
 ```
 
-There's no `version` in `plugin.json` on purpose. Every commit counts as a new update, so editors never need to bump a number.
+There's no `version` in the `plugin.json` files on purpose. Every commit counts as a new update, so editors never need to bump a number.
 
 Maintained by the Digital Transformation Department, ATA Engineering.

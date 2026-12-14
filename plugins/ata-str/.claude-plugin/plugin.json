@@ -1,0 +1,5 @@
+{
+  "name": "ata-str",
+  "description": "ATA Structural Department: structural design checks, calculations, ETABS/SAFE/Revit structural workflows.",
+  "author": { "name": "ATA Engineering - Digital Transformation Department" }
+}

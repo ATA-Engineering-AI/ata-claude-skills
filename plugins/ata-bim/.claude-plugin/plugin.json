@@ -1,7 +1,5 @@
 {
   "name": "ata-bim",
-  "description": "ATA Engineering skills: branded reports (ata-reports) and animated slide decks (ata-slides) for BIM, Revit and project work.",
-  "author": {
-    "name": "ATA Engineering - Digital Transformation Department"
-  }
+  "description": "ATA BIM Unit: BIM standards (ISO 19650, BEP, naming, LOD/LOIN), model coordination, Revit/Navisworks workflows.",
+  "author": { "name": "ATA Engineering - Digital Transformation Department" }
 }
